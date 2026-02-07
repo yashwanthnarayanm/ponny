@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ponny ❤️</title>
+
+<style>
+:root{
+  --bg:#0f0b14;
+  --card:#17121f;
+  --accent:#ff5ea8;
+  --accent-soft:#ff9ac7;
+  --text:#f7f3fa;
+  --muted:#cbbfd8;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  padding:0;
+  background:radial-gradient(1200px 600px at 50% -10%, #2a1f39 0%, var(--bg) 60%);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+
+.container{max-width:1050px;margin:0 auto;padding:24px}
+header{min-height:92vh;display:grid;place-items:center;text-align:center}
+
+.hero h1{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(40px,6.2vw,72px);
+  margin:0 0 12px;
+}
+
+.pill{display:inline-block;border:1px solid #3a2d4d;border-radius:999px;padding:8px 14px;color:var(--muted)}
+
+/* countdown */
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(80px,1fr));gap:12px;margin-top:24px}
+.cd-box{background:linear-gradient(180deg,#221a2f,#140f1c);border:1px solid #2e2440;border-radius:18px;padding:16px 10px}
+.cd-num{font-size:34px;font-weight:700;perspective:500px;display:inline-block}
+.cd-lbl{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.flip{animation:flip .6s ease}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+
+/* buttons */
+.loveBtn{
+  background:linear-gradient(135deg,#ff5ea8,#ff8fc1);
+  color:white;border:none;padding:14px 22px;font-size:16px;border-radius:999px;cursor:pointer;font-weight:600;
+  box-shadow:0 8px 20px rgba(255,94,168,.35);transition:.2s
+}
+.loveBtn:hover{transform:translateY(-2px)}
+
+.finishBtn{
+  background:transparent;border:1px solid #3a2d4d;color:var(--muted);
+  padding:10px 18px;border-radius:999px;font-size:14px;cursor:pointer;transition:.25s
+}
+.finishBtn:hover{color:white;border-color:var(--accent);box-shadow:0 0 14px rgba(255,94,168,.35);transform:translateY(-1px)}
+
+/* letter */
+.card{background:linear-gradient(180deg,#1b1426,#120e1a);border:1px solid #2b2240;border-radius:22px;padding:22px;margin-top:24px}
+.letter{line-height:1.75;font-size:18px;display:none;opacity:0;transform:translateY(20px);transition:opacity .8s ease, transform .8s ease}
+.letter.show{display:block;opacity:1;transform:translateY(0)}
+.sig{margin-top:26px;font-family:"Brush Script MT","Segoe Script",cursive;font-size:36px;color:var(--accent-soft)}
+
+/* hearts */
+.float-layer{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:9999}
+.heart{position:absolute;width:18px;height:18px;background:var(--accent);transform:rotate(45deg);bottom:-40px;animation:rise 8s linear forwards}
+.heart:before,.heart:after{content:"";position:absolute;width:18px;height:18px;background:var(--accent);border-radius:50%}
+.heart:before{left:-9px}.heart:after{top:-9px}
+@keyframes rise{0%{transform:translateY(0) rotate(45deg);opacity:1}100%{transform:translateY(-110vh) rotate(45deg);opacity:0}}
+
+/* overlays */
+#choiceScreen,#finalScreen{
+  position:fixed;inset:0;background:radial-gradient(circle at center,#2a1f39,#0b0710 70%);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;
+  z-index:10000;opacity:0;pointer-events:none;transition:opacity 1.2s ease;padding:20px;
+}
+#choiceScreen.show,#finalScreen.show{opacity:1;pointer-events:auto}
+
+.choiceBox{max-width:520px}
+.choiceBox h1{font-family:Georgia,serif;font-size:clamp(32px,6vw,56px);margin-bottom:14px}
+.choiceBox p{color:var(--muted);font-size:18px;margin:6px 0}
+
+.choices{margin-top:26px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.choiceBtn{padding:14px 22px;border-radius:999px;border:none;cursor:pointer;font-size:16px;font-weight:600;transition:.2s}
+.choiceBtn.yes{background:linear-gradient(135deg,#ff5ea8,#ff8fc1);color:white}
+.choiceBtn.maybe{background:#2a2237;color:#e8deef}
+.choiceBtn:hover{transform:scale(1.06)}
+
+footer{padding:40px 0;color:var(--muted);text-align:center}
+</style>
+</head>
+
+<body>
+
+<div class="float-layer" id="floatLayer"></div>
+
+<header class="container">
+  <div class="hero">
+    <h1>YASHWANTH ❤️ SATHWIKA</h1>
+    <p class="pill">Counting down to forever</p>
+
+    <div class="countdown">
+      <div class="cd-box"><div class="cd-num" id="d">0</div><div class="cd-lbl">Days</div></div>
+      <div class="cd-box"><div class="cd-num" id="h">0</div><div class="cd-lbl">Hours</div></div>
+      <div class="cd-box"><div class="cd-num" id="m">0</div><div class="cd-lbl">Minutes</div></div>
+      <div class="cd-box"><div class="cd-num" id="s">0</div><div class="cd-lbl">Seconds</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+<section id="letter">
+<h2 style="text-align:center">A Small Letter</h2>
+
+<div style="text-align:center;margin-top:20px">
+<button id="openLetter" class="loveBtn">💌 A message for you</button>
+</div>
+
+<div class="card letter" id="letterCard">
+<p>To my Ponny,</p>
+<p>We didn’t fall in love in some dramatic movie moment.</p>
+<p>We started with awkward conversations and late night video calls that somehow kept going till 2am. And you fixing my hair through a screen like it was your duty.</p>
+<p>You overthink. I go quiet sometimes.</p>
+<p>We will argue, probably about things that won’t even matter the next day. There will be ego, and there will be silence when neither of us wants to say sorry first.</p>
+<p>But I want you to always remember one thing.</p>
+<p><strong>Even in those silences, I am still on your side.</strong></p>
+<p>I may get stubborn and I may need time, but I will never stand against you. It will always be you and me versus the problem, never you versus me.</p>
+<p>You never give up on people you love. I saw that in you very early. That relentlessness, and that smile you somehow keep even when you’re upset.</p>
+<p>I don’t think you realise this, but your smile fixes my mood faster than anything else. A bad day, stress, whatever it is… one video call and I’m okay again. You genuinely make my day better just by being you.</p>
+<p>That’s when I understood I don’t just love you, I also find peace in you.</p>
+<p>I won’t promise a life without disagreements.</p>
+<p>I promise a life where you never have to wonder if I’m still choosing you.</p>
+<p>Some days I will say it clearly.</p>
+<p>Some days I won’t say it at all.</p>
+<p>But even on the quiet days, I am still there.</p>
+<p>I might fail at many things in life, but I will never willingly fail you.</p>
+<p>So if we fight, overthink, or sit in silence, don’t question the love.</p>
+<p>I’m still here.<br>And I’m not going anywhere.</p>
+
+<div style="text-align:center;margin-top:30px">
+<button id="finishReading" class="finishBtn">I finished reading 💭</button>
+</div>
+
+<div class="sig">Yours, always.</div>
+</div>
+</section>
+</main>
+
+<footer>Made with unreasonable amounts of love.</footer>
+
+<div id="choiceScreen">
+<div class="choiceBox">
+<h1>Our families started this…</h1>
+<p>But today I’m asking you myself.</p>
+<p>Not because we have to. Because I want to.</p>
+<div class="choices">
+<button class="choiceBtn yes" onclick="chooseYes()">I choose you</button>
+<button class="choiceBtn maybe" onclick="chooseMaybe()">Only if you promise movie dates</button>
+</div>
+</div>
+</div>
+
+<div id="finalScreen">
+<div class="choiceBox">
+<h1>I choose you too.</h1>
+<p id="finalLine">Again. And again. And again.</p>
+<div style="margin-top:28px">
+<button class="choiceBtn maybe" onclick="backToLetter()">Read the letter again</button>
+</div>
+</div>
+</div>
+
+<script>
+let letterOpened=false;
+let choiceShown=false;
+let hasAnswered=false;
+
+document.getElementById("openLetter").onclick=()=>{
+ const letter=document.getElementById("letterCard");
+ letter.classList.add("show");
+ document.getElementById("openLetter").style.display="none";
+ letter.scrollIntoView({behavior:"smooth"});
+ letterOpened=true;
+};
+
+function showChoice(){
+ document.getElementById("choiceScreen").classList.add("show");
+ choiceShown=true;
+ document.getElementById("finishReading").textContent="Tap here again 💭";
+}
+
+window.addEventListener("scroll",()=>{
+ if(!letterOpened || hasAnswered) return;
+ const rect=document.getElementById("letterCard").getBoundingClientRect();
+ if(rect.bottom<window.innerHeight-80){
+   showChoice();
+ }
+});
+
+document.getElementById("finishReading").onclick=()=>{
+ document.getElementById("choiceScreen").classList.add("show");
+};
+
+document.getElementById("choiceScreen").addEventListener("click",(e)=>{
+ if(e.target.id==="choiceScreen")
+  document.getElementById("choiceScreen").classList.remove("show");
+});
+
+function chooseYes(){
+ hasAnswered=true;
+ document.getElementById("choiceScreen").classList.remove("show");
+ document.getElementById("finalLine").textContent="Good. I was going to choose you anyway.";
+ setTimeout(()=>document.getElementById("finalScreen").classList.add("show"),400);
+}
+
+function chooseMaybe(){
+ hasAnswered=true;
+ document.getElementById("choiceScreen").classList.remove("show");
+ document.getElementById("finalLine").textContent="Deal. But I pick the movie… and I’m stealing the popcorn.";
+ setTimeout(()=>document.getElementById("finalScreen").classList.add("show"),400);
+}
+
+function backToLetter(){
+ document.getElementById("finalScreen").classList.remove("show");
+ setTimeout(()=>document.getElementById("letterCard").scrollIntoView({behavior:"smooth"}),300);
+}
+
+// hearts
+const layer=document.getElementById("floatLayer");
+setInterval(()=>{
+ const el=document.createElement("div");
+ el.className="heart";
+ el.style.left=Math.random()*100+"vw";
+ layer.appendChild(el);
+ setTimeout(()=>el.remove(),8000);
+},1200);
+
+// countdown
+const target=new Date('2026-02-19T23:33:00+05:30').getTime();
+const dEl=document.getElementById("d"),hEl=document.getElementById("h"),mEl=document.getElementById("m"),sEl=document.getElementById("s");
+function flip(el,val){if(el.textContent!=val){el.textContent=val;el.classList.remove("flip");void el.offsetWidth;el.classList.add("flip");}}
+setInterval(()=>{
+ let diff=Math.max(0,target-Date.now());
+ const s=Math.floor(diff/1000)%60,m=Math.floor(diff/60000)%60,h=Math.floor(diff/3600000)%24,d=Math.floor(diff/86400000);
+ flip(dEl,d);flip(hEl,h.toString().padStart(2,'0'));flip(mEl,m.toString().padStart(2,'0'));flip(sEl,s.toString().padStart(2,'0'));
+},1000);
+</script>
+
+</body>
+</html>
